@@ -150,3 +150,20 @@ func test_sizes_are_readable() -> void:
 	check_eq(World.format_size(0.5), "50 cm", "cm")
 	check_eq(World.format_size(12.34), "12.3 m", "m")
 	check_eq(World.format_size(World.GOAL_SIZE), "12742 km", "km")
+
+
+func test_starts_in_the_forest() -> void:
+	var world := World.new(5)
+	var forest := Kinds.food_in("forest").map(func(k: Dictionary) -> String: return k["name"])
+	for thing in world.things:
+		check(forest.has(thing.kind), "%s is not from the forest" % thing.kind)
+
+
+func test_growing_leads_from_the_forest_to_the_city() -> void:
+	var world := _world(Kinds.CITY_SIZE * 0.95)
+	check_eq(Kinds.zone(world.size), "forest", "zone before")
+	_put(world, 2.8, 0.0, "moose")
+	world.step(0.01, 0.0, false)
+	check_eq(Kinds.zone(world.size), "city", "zone after")
+	check_eq(world.news, "The city!", "news")
+	check_eq(Kinds.zone(Kinds.WORLD_SIZE), "world", "final zone")

@@ -4,7 +4,7 @@ Godot 4.8 game (GDScript), played in the browser at https://boucherlfg.github.io
 
 ## The game
 
-A side scroller: a wolverine moves left and right and jumps, eats whatever is smaller than it, and grows with each bite, from 50 cm past skyscrapers to the size of the planet. Bears, the military, tanks and fighter jets try to stop it at different stages.
+A side scroller: a wolverine moves left and right and jumps, eats whatever is smaller than it, and grows with each bite, from 50 cm past skyscrapers to the size of the planet. It starts in a forest, then goes into the city (and finally the whole world). Bears, the military, tanks and fighter jets try to stop it at different stages.
 
 ## Directives (follow at all times)
 
