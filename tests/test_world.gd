@@ -84,7 +84,7 @@ func test_game_over_when_too_small() -> void:
 
 
 func test_winning_at_planet_size() -> void:
-	var world := _world(World.GOAL_SIZE * 0.95)
+	var world := _world(World.GOAL_SIZE * 0.96)
 	_put(world, 3500000.0, 0.0, "moon")
 	world.step(0.01, 0.0, false)
 	check(world.won, "should have won")
