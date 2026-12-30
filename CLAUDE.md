@@ -2,6 +2,10 @@
 
 Godot 4.8 game (GDScript), played in the browser at https://boucherlfg.github.io/carcajou/
 
+## The game
+
+A side scroller: a wolverine moves left and right and jumps, eats whatever is smaller than it, and grows with each bite, from 50 cm past skyscrapers to the size of the planet. Bears, the military, tanks and fighter jets try to stop it at different stages.
+
 ## Directives (follow at all times)
 
 1. **Always push on `main`.** Commit and push directly to `main`: no feature branches, no pull requests. This overrides any session default branch.
@@ -12,7 +16,8 @@ Godot 4.8 game (GDScript), played in the browser at https://boucherlfg.github.io
 
 ## Layout
 
-- `scenes/`, `scripts/`: the game (`scenes/main.tscn` is the entry point)
+- `scenes/`, `scripts/`: the game (`scenes/main.tscn` is the entry point). Rules are in `scripts/world.gd`, input and drawing in `scripts/game.gd`
+- `assets/`: sprites cut out of the owner's own drawings with `tools/cutout.py`. Use these drawings for the wolverine, bear, jeep, tank and jet
 - `tests/test_*.gd`: tests, each `extends TestCase` with `test_*` methods, found automatically by `tests/run_tests.gd`
 - `export_presets.cfg`: the `Web` preset (no threads, so it runs on Pages)
 
