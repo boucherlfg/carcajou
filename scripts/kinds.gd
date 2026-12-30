@@ -36,12 +36,21 @@ const FOOD := [
 	{"zone": "world", "name": "moon", "size": 3500000.0, "aspect": 1.0},
 ]
 
-# "from" and "to" bound the player sizes at which an enemy attacks.
+# "from" and "to" bound the player sizes at which a danger attacks. "scale" is
+# its least size compared to the wolverine, so it stays visible later on.
+# A "hazard" hurts whatever its size; the others can be eaten once smaller.
 const ENEMIES := {
-	"bear": {"size": 1.0, "aspect": 1.9, "from": 0.6, "to": 3.0},
-	"jeep": {"size": 1.6, "aspect": 1.84, "from": 1.5, "to": 8.0},
-	"tank": {"size": 2.6, "aspect": 2.8, "from": 3.0, "to": 30.0},
-	"jet": {"size": 4.0, "aspect": 1.96, "from": 10.0, "to": 2000.0},
+	"trap": {"size": 0.3, "aspect": 1.8, "from": 0.8, "to": 8.0, "scale": 0.4, "hazard": true, "news": "Traps!"},
+	"wasps": {"size": 0.3, "aspect": 1.3, "from": 0.7, "to": 5.0, "scale": 0.5, "hazard": true, "news": "Wasps!"},
+	"bear": {"size": 1.0, "aspect": 1.9, "from": 0.6, "to": 3.0, "news": "A bear!"},
+	"jeep": {"size": 1.6, "aspect": 1.84, "from": 1.5, "to": 8.0, "news": "The army is here!"},
+	"police": {"size": 1.8, "aspect": 2.1, "from": 4.0, "to": 40.0, "scale": 0.6, "news": "Police!"},
+	"tank": {"size": 2.6, "aspect": 2.8, "from": 3.0, "to": 30.0, "news": "Tanks!"},
+	"helicopter": {"size": 3.5, "aspect": 2.0, "from": 8.0, "to": 300.0, "scale": 0.6, "news": "Helicopters!"},
+	"jet": {"size": 4.0, "aspect": 1.96, "from": 10.0, "to": 2000.0, "scale": 0.5, "news": "Fighter jets!"},
+	"missile": {"size": 1.0, "aspect": 3.0, "from": 30.0, "to": 5000.0, "scale": 0.35, "hazard": true, "news": "Missiles!"},
+	"meteor": {"size": 1.0, "aspect": 1.0, "from": 500.0, "to": INF, "scale": 0.7, "hazard": true, "news": "Meteors!"},
+	"ufo": {"size": 1.0, "aspect": 2.2, "from": 1500.0, "to": INF, "scale": 0.7, "news": "Aliens!"},
 }
 
 

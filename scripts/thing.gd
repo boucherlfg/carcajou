@@ -11,6 +11,7 @@ var vx := 0.0
 var vy := 0.0
 var cooldown := 0.0
 var awake := false
+var age := 0.0
 
 
 func _init(p_kind: String, p_x: float, p_size: float, p_aspect: float) -> void:
@@ -26,6 +27,19 @@ func width() -> float:
 
 func is_enemy() -> bool:
 	return Kinds.ENEMIES.has(kind)
+
+
+func is_hazard() -> bool:
+	return is_enemy() and Kinds.ENEMIES[kind].get("hazard", false)
+
+
+func is_food() -> bool:
+	return not is_enemy() and not is_projectile()
+
+
+# The solid part of something too big to eat.
+func top() -> float:
+	return y + size * 0.8
 
 
 func is_projectile() -> bool:

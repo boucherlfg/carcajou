@@ -167,3 +167,87 @@ func test_growing_leads_from_the_forest_to_the_city() -> void:
 	check_eq(Kinds.zone(world.size), "city", "zone after")
 	check_eq(world.news, "The city!", "news")
 	check_eq(Kinds.zone(Kinds.WORLD_SIZE), "world", "final zone")
+
+
+func test_bigger_things_block_the_way() -> void:
+	var world := _world(1.0)
+	var tree := _put(world, 6.0, 10.0, "tree")
+	for i in 600:
+		world.step(1.0 / 60.0, 1.0, false)
+	check(world.x < tree.x - tree.width() * 0.35, "walked into the tree: %f" % world.x)
+	var stopped := world.x
+	for i in 60:
+		world.step(1.0 / 60.0, -1.0, false)
+	check(world.x < stopped - 3.0, "could not walk back")
+
+
+func test_can_jump_onto_something_low_enough() -> void:
+	var world := _world(1.0)
+	var rock := _put(world, 1.5, 4.0)
+	rock.aspect = 3.0
+	for i in 45:
+		world.step(1.0 / 60.0, 1.0, true)
+	for i in 30:
+		world.step(1.0 / 60.0, 0.0, false)
+	check_eq(world.y, rock.top(), "not standing on it")
+	for i in 240:
+		world.step(1.0 / 60.0, 1.0, false)
+	check_eq(world.y, 0.0, "did not fall off the far side")
+
+
+func test_shrinking_inside_something_does_not_trap_you() -> void:
+	var world := _world(1.0)
+	_put(world, 2.0)
+	world.step(0.1, 1.0, false)
+	check(world.x > 0.0, "stuck")
+
+
+func test_food_drops_in_when_boxed_in() -> void:
+	var world := World.new(7)
+	world.things.clear()
+	_put(world, 20.0, -2.5, "tree").aspect = 0.1
+	_put(world, 20.0, 2.5, "tree").aspect = 0.1
+	world.step(0.01, 0.0, false)
+	var span := world.reachable_span()
+	check(span.x > -2.5 and span.y < 2.5, "not boxed in: %s" % span)
+	check(world.reachable_food() >= World.REACHABLE_FOOD, "%d snacks" % world.reachable_food())
+
+
+func test_there_is_always_reachable_food_while_playing() -> void:
+	for start: float in [0.5, 3.9, 4.0, 40.0, 1000.0, 100000.0, 5000000.0]:
+		var world := World.new(11)
+		world.size = start
+		world.view_size = start
+		for i in 300:
+			world.size = start
+			world.over = false
+			world.step(1.0 / 60.0, 1.0 if i < 150 else -1.0, i % 90 == 0)
+		check(world.reachable_food() >= 1, "nothing to eat at %f m" % start)
+
+
+func test_there_is_a_danger_at_every_size() -> void:
+	var size := 0.7
+	while size < World.GOAL_SIZE:
+		var dangers := Kinds.ENEMIES.values().filter(func(e: Dictionary) -> bool:
+			return size >= e["from"] and size < e["to"])
+		check(not dangers.is_empty(), "no danger at %f m" % size)
+		size *= 1.1
+
+
+func test_hazards_hurt_even_when_small() -> void:
+	for kind: String in ["trap", "wasps", "missile", "meteor"]:
+		var world := _world(10.0)
+		_put(world, 1.0, 0.0, kind)
+		world.step(0.001, 0.0, false)
+		check(world.size < 10.0, "%s did not hurt" % kind)
+
+
+func test_helicopter_and_ufo_follow_and_bomb() -> void:
+	for kind: String in ["helicopter", "ufo"]:
+		var world := _world(10.0)
+		var craft := _put(world, 6.0, 15.0, kind)
+		craft.y = 23.0
+		for i in 120:
+			world.step(1.0 / 60.0, 0.0, false)
+		check(absf(craft.x - world.x) < 15.0, "%s did not follow" % kind)
+		check(craft.cooldown > 0.0, "%s never dropped a bomb" % kind)

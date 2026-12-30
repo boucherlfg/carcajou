@@ -365,12 +365,77 @@ def tuft(s):
         s.stroke([(0.5 + (x - 0.5) * 0.5, 0.98), (x + lean, 0.1)], GREEN, 2.0)
 
 
+def trap(s):
+    s.oval(0.5, 0.86, 0.48, 0.13, DARK, BLACK)
+    for x in (0.08, 0.22, 0.36, 0.64, 0.78, 0.92):
+        s.shape([(x - 0.07, 0.82), (x, 0.08 + abs(x - 0.5) * 0.6), (x + 0.07, 0.82)], GREY, BLACK)
+    s.oval(0.5, 0.8, 0.13, 0.11, RED, BLACK)
+
+
+def wasps(s):
+    for x, y in ((0.22, 0.3), (0.72, 0.18), (0.5, 0.56), (0.18, 0.78), (0.8, 0.7)):
+        s.oval(x + 0.02, y - 0.12, 0.08, 0.09, WHITE, GREY)
+        s.oval(x, y, 0.15, 0.11, YELLOW, BLACK)
+        s.stroke([(x, y - 0.1), (x, y + 0.1)], BLACK, 1.0)
+        s.dot(x - 0.12, y - 0.01, BLACK, 1.3)
+
+
+def police(s):
+    s.shape([(0.02, 0.56), (0.2, 0.48), (0.32, 0.18), (0.68, 0.17), (0.83, 0.46), (0.98, 0.52), (0.98, 0.8), (0.02, 0.8)], WHITE, BLACK)
+    s.rect(0.02, 0.56, 0.96, 0.14, DARK, BLACK)
+    s.shape([(0.35, 0.24), (0.49, 0.24), (0.49, 0.46), (0.27, 0.46)], GLASS, BLACK)
+    s.shape([(0.54, 0.24), (0.66, 0.24), (0.76, 0.46), (0.54, 0.46)], GLASS, BLACK)
+    s.rect(0.4, 0.04, 0.1, 0.11, RED, BLACK)
+    s.rect(0.52, 0.04, 0.1, 0.11, BLUE, BLACK)
+    s.wheel(0.22, 0.8, 0.1, 0.19)
+    s.wheel(0.77, 0.8, 0.1, 0.19)
+
+
+def helicopter(s):
+    s.stroke([(0.04, 0.1), (0.72, 0.1)], BLACK, 1.3)
+    s.stroke([(0.38, 0.12), (0.38, 0.32)], BLACK, 1.6)
+    s.shape([(0.55, 0.45), (0.92, 0.42), (0.98, 0.2), (0.99, 0.56), (0.55, 0.66)], OLIVE, BLACK)
+    s.oval(0.36, 0.56, 0.32, 0.27, OLIVE, BLACK)
+    s.shape([(0.08, 0.5), (0.18, 0.36), (0.32, 0.34), (0.3, 0.56)], BLACK, BLACK)
+    s.stroke([(0.26, 0.82), (0.24, 0.95)], BLACK)
+    s.stroke([(0.5, 0.82), (0.52, 0.95)], BLACK)
+    s.stroke([(0.08, 0.9), (0.14, 0.97), (0.66, 0.96)], BLACK, 1.2)
+
+
+def missile(s):
+    s.shape([(0.76, 0.36), (0.9, 0.04), (0.93, 0.36)], RED, BLACK)
+    s.shape([(0.76, 0.64), (0.9, 0.96), (0.93, 0.64)], RED, BLACK)
+    s.shape([(0.01, 0.5), (0.18, 0.32), (0.92, 0.32), (0.92, 0.68), (0.18, 0.68)], GREY, BLACK)
+    s.shape([(0.01, 0.5), (0.18, 0.32), (0.18, 0.68)], RED, BLACK)
+    s.shape([(0.92, 0.38), (0.99, 0.5), (0.92, 0.62)], YELLOW, (200, 100, 40))
+
+
+def meteor(s):
+    s.fur([(0.3, 0.4), (0.98, 0.02), (0.8, 0.34), (0.99, 0.36), (0.6, 0.72)], (222, 112, 40), (236, 176, 50))
+    s.oval(0.36, 0.64, 0.34, 0.34, (100, 74, 56), BLACK, rough=0.8)
+    for x, y in ((0.26, 0.54), (0.46, 0.7), (0.28, 0.8)):
+        s.oval(x, y, 0.07, 0.07, (70, 50, 40))
+
+
+def ufo(s):
+    s.oval(0.5, 0.36, 0.22, 0.34, GLASS, BLACK)
+    s.oval(0.5, 0.35, 0.09, 0.14, LEAF, BLACK)
+    s.dot(0.47, 0.33, BLACK, 0.9)
+    s.dot(0.53, 0.33, BLACK, 0.9)
+    s.oval(0.5, 0.64, 0.49, 0.24, GREY, BLACK)
+    for x in (0.18, 0.34, 0.5, 0.66, 0.82):
+        s.dot(x, 0.66, YELLOW, 1.4)
+    s.stroke([(0.34, 0.88), (0.28, 0.98)], BLACK)
+    s.stroke([(0.66, 0.88), (0.72, 0.98)], BLACK)
+
+
 # name: aspect (width / height), matching scripts/kinds.gd
 SPRITES = {
     berry: 1.0, mushroom: 1.0, fish: 1.8, rabbit: 1.1, beaver: 1.4, bush: 1.4, deer: 1.0, moose: 1.1, tree: 0.6,
     hydrant: 0.7, car: 2.2, bus: 2.6, streetlight: 0.3, house: 1.2, shop: 1.3, apartment: 0.7, office: 0.45,
     skyscraper: 0.25, hill: 2.2, mountain: 1.5, cloud: 2.0, island: 2.5, country: 1.4, ocean: 2.0,
     continent: 1.4, moon: 1.0, shell: 2.0, bomb: 1.0, bg_tree: 0.6, bg_building: 0.45, tuft: 1.6,
+    trap: 1.8, wasps: 1.3, police: 2.1, helicopter: 2.0, missile: 3.0, meteor: 1.0, ufo: 2.2,
 }
 
 

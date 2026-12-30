@@ -70,13 +70,13 @@ func _draw() -> void:
 		var rect := screen_rect(thing.x, thing.y, thing.width(), thing.size)
 		if rect.end.x < 0.0 or rect.position.x > 960.0:
 			continue
-		# Enemy drawings, shells included, face left.
+		# Danger drawings, shells included, face left.
 		var flip := (thing.is_enemy() or thing.is_projectile()) and thing.vx > 0.0
 		Art.sprite(self, thing.kind, rect, flip)
 		if thing.kind == "bear" and not thing.awake:
 			_text(rect.position, "Zzz", 24, Color.WHITE)
 	var bob := 0.0
-	if world.on_ground():
+	if world.on_ground() and world.floor_height == 0.0:
 		bob = absf(sin(time * 12.0)) * 0.03 * world.size
 	var player := screen_rect(world.x, world.y + bob, world.size * World.ASPECT, world.size)
 	var blink := world.safe > 0.0 and int(time * 10.0) % 2 == 0

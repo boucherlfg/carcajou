@@ -40,3 +40,12 @@ func test_scenery_and_projectiles_have_drawings() -> void:
 func test_drawings_stay_loaded_after_use() -> void:
 	var first := Art.texture("berry").get_instance_id()
 	check(is_instance_id_valid(first), "the berry drawing was freed: it would render white")
+
+
+func test_every_danger_has_a_drawing() -> void:
+	for kind: String in Kinds.ENEMIES:
+		var texture := Art.texture(kind)
+		check(texture != null, "%s has no drawing" % kind)
+		if texture != null:
+			var aspect := float(texture.get_width()) / texture.get_height()
+			check(absf(aspect / Kinds.ENEMIES[kind]["aspect"] - 1.0) < 0.05, "%s aspect %f" % [kind, aspect])
