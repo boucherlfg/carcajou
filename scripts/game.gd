@@ -70,15 +70,11 @@ func _draw() -> void:
 		var rect := screen_rect(thing.x, thing.y, thing.width(), thing.size)
 		if rect.end.x < 0.0 or rect.position.x > 960.0:
 			continue
-		if thing.is_projectile():
-			draw_circle(rect.get_center(), maxf(4.0, rect.size.y * 0.5), Color.BLACK)
-		elif thing.is_enemy():
-			# The jet, jeep, tank and bear drawings all face left.
-			Art.sprite(self, thing.kind, rect, thing.vx > 0.0)
-			if thing.kind == "bear" and not thing.awake:
-				_text(rect.position, "Zzz", 24, Color.WHITE)
-		else:
-			Art.food(self, thing.kind, rect)
+		# Enemy drawings, shells included, face left.
+		var flip := (thing.is_enemy() or thing.is_projectile()) and thing.vx > 0.0
+		Art.sprite(self, thing.kind, rect, flip)
+		if thing.kind == "bear" and not thing.awake:
+			_text(rect.position, "Zzz", 24, Color.WHITE)
 	var bob := 0.0
 	if world.on_ground():
 		bob = absf(sin(time * 12.0)) * 0.03 * world.size
@@ -100,20 +96,22 @@ func _draw_background() -> void:
 	var offset := fposmod(-scroll * 0.3, 960.0)
 	for i in 24:
 		var left := fposmod(i * 80.0 + offset, 960.0) - 80.0
-		var tall := 90.0 + fmod(i * 67.0, 110.0)
+		var tall := 110.0 + fmod(i * 67.0, 120.0)
 		for x in [left, left + 960.0]:
 			if zone == "forest":
-				draw_colored_polygon(PackedVector2Array([Vector2(x, GROUND), Vector2(x + 55, GROUND - tall), Vector2(x + 110, GROUND)]), Color("4f8a5b"))
+				draw_texture_rect(Art.texture("bg_tree"), Rect2(x, GROUND - tall, tall * 0.6, tall), false, Color(0.85, 0.95, 1, 0.55))
 			elif zone == "city":
-				draw_rect(Rect2(x, GROUND - tall, 66, tall), Color("7d8ea0"))
-				for row in int(tall / 24.0):
-					draw_rect(Rect2(x + 10, GROUND - tall + 8 + row * 24, 46, 8), Color("a9bccd"))
+				draw_texture_rect(Art.texture("bg_building"), Rect2(x, GROUND - tall, 74, tall), false, Color(1, 1, 1, 0.65))
 	var ground: Color = {"forest": Color("5a8f3c"), "city": Color("5c5f66"), "world": Color("2f6b8f")}[zone]
 	draw_rect(Rect2(0, GROUND, 960, 540 - GROUND), ground)
-	var dash := Color("f2e27a") if zone == "city" else Color(0, 0, 0, 0.15)
 	var stripes := fposmod(-scroll, 160.0)
 	for i in 8:
-		draw_rect(Rect2(i * 160.0 + stripes - 160.0, GROUND + 14, 60, 8), dash)
+		var left := i * 160.0 + stripes - 160.0
+		if zone == "forest":
+			draw_texture_rect(Art.texture("tuft"), Rect2(left, GROUND + 12, 36, 22), false)
+		else:
+			var dash := Color("f2e27a") if zone == "city" else Color(0, 0, 0, 0.15)
+			draw_rect(Rect2(left, GROUND + 14, 60, 8), dash)
 
 
 func _draw_interface() -> void:

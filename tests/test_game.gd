@@ -21,3 +21,17 @@ func test_touch_buttons() -> void:
 	var jump: Vector2 = TouchControls.BUTTONS["jump"].get_center()
 	var pressed := TouchControls.pressed([left, jump])
 	check(pressed["left"] and pressed["jump"] and not pressed["right"], "%s" % pressed)
+
+
+func test_every_food_has_a_drawing_with_the_right_shape() -> void:
+	for kind: Dictionary in Kinds.FOOD:
+		var texture := Art.texture(kind["name"])
+		check(texture != null, "%s has no drawing" % kind["name"])
+		if texture != null:
+			var aspect := float(texture.get_width()) / texture.get_height()
+			check(absf(aspect / kind["aspect"] - 1.0) < 0.05, "%s drawing has aspect %f" % [kind["name"], aspect])
+
+
+func test_scenery_and_projectiles_have_drawings() -> void:
+	for kind: String in ["shell", "bomb", "bg_tree", "bg_building", "tuft"]:
+		check(Art.texture(kind) != null, "%s has no drawing" % kind)
