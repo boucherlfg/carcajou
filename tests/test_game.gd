@@ -35,3 +35,8 @@ func test_every_food_has_a_drawing_with_the_right_shape() -> void:
 func test_scenery_and_projectiles_have_drawings() -> void:
 	for kind: String in ["shell", "bomb", "bg_tree", "bg_building", "tuft"]:
 		check(Art.texture(kind) != null, "%s has no drawing" % kind)
+
+
+func test_drawings_stay_loaded_after_use() -> void:
+	var first := Art.texture("berry").get_instance_id()
+	check(is_instance_id_valid(first), "the berry drawing was freed: it would render white")

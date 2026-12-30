@@ -11,10 +11,17 @@ const TEXTURES := {
 }
 
 
+# Drawn textures must stay referenced: one freed right after a draw call shows
+# up as a white box.
+static var _drawn := {}
+
+
 static func texture(kind: String) -> Texture2D:
 	if TEXTURES.has(kind):
 		return TEXTURES[kind]
-	return load("res://assets/drawn/%s.png" % kind)
+	if not _drawn.has(kind):
+		_drawn[kind] = load("res://assets/drawn/%s.png" % kind)
+	return _drawn[kind]
 
 
 static func sprite(canvas: CanvasItem, kind: String, rect: Rect2, flip: bool, tint := Color.WHITE) -> void:
